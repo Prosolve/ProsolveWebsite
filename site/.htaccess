@@ -1,0 +1,70 @@
+# Prosolve Software website: Hostinger (LiteSpeed/Apache compatible)
+
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # ---- Canonical address: https://www.prosolve.co.uk ----
+    # Only applies to prosolve.co.uk, so previews on a Hostinger temporary domain still work.
+    RewriteCond %{HTTP_HOST} ^prosolve\.co\.uk$ [NC]
+    RewriteRule ^ https://www.prosolve.co.uk%{REQUEST_URI} [L,R=301]
+
+    RewriteCond %{HTTP_HOST} ^www\.prosolve\.co\.uk$ [NC]
+    RewriteCond %{HTTPS} off
+    RewriteRule ^ https://www.prosolve.co.uk%{REQUEST_URI} [L,R=301]
+
+    # /index.html -> /
+    RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
+    RewriteRule ^index\.html$ / [L,R=301]
+
+    # ---- RevUp Blaze lives on its own site ----
+    # A short address to quote: prosolve.co.uk/revup
+    RewriteRule ^revup/?$ https://www.revup.co.uk/ [NC,L,R=301]
+    # Pages from the previous (Website Builder) prosolve.co.uk that were about RevUp
+    RewriteRule ^features/?$ https://www.revup.co.uk/features.html [NC,L,R=301]
+    RewriteRule ^coming-soon/?$ https://www.revup.co.uk/ [NC,L,R=301]
+
+    # ---- Other pages from the previous site ----
+    RewriteRule ^other-services/?$ /services.html [NC,L,R=301]
+    RewriteRule ^company/?$ /about.html [NC,L,R=301]
+    RewriteRule ^support/?$ /contact.html?type=support [NC,L,R=301]
+    RewriteRule ^privacy-policy/?$ /privacy.html [NC,L,R=301]
+</IfModule>
+
+# ---- Never serve hidden files or source/working files ----
+<FilesMatch "(^\.|\.(md|ps1|bak|log|ini|sh)$)">
+    Require all denied
+</FilesMatch>
+
+# ---- Security headers ----
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+    Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
+    # Enable once HTTPS is confirmed working on both prosolve.co.uk and www.prosolve.co.uk:
+    # Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>
+
+# ---- Caching ----
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresDefault "access plus 1 hour"
+    ExpiresByType text/html "access plus 0 seconds"
+    ExpiresByType text/css "access plus 1 day"
+    ExpiresByType application/javascript "access plus 1 day"
+    ExpiresByType text/javascript "access plus 1 day"
+    ExpiresByType image/jpeg "access plus 30 days"
+    ExpiresByType image/png "access plus 30 days"
+    ExpiresByType image/x-icon "access plus 30 days"
+    ExpiresByType image/vnd.microsoft.icon "access plus 30 days"
+    ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+<IfModule mod_mime.c>
+    AddType font/woff2 .woff2
+</IfModule>

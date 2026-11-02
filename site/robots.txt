@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /contact-handler.php
+Disallow: /includes/
+
+Sitemap: https://www.prosolve.co.uk/sitemap.xml

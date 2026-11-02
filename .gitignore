@@ -1,0 +1,9 @@
+# Generated
+deploy/
+deploy.zip
+
+# Server-only data and secrets (never commit)
+site/includes/ratelimit/
+site/includes/smtp-config.php
+**/prosolve-smtp.php
+**/revup-smtp.php

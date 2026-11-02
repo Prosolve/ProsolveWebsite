@@ -1,0 +1,2 @@
+# Nothing in this folder should ever be served directly.
+Require all denied

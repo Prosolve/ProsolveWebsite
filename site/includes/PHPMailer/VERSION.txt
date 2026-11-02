@@ -1,0 +1,1 @@
+PHPMailer 7.1.1 (https://github.com/PHPMailer/PHPMailer/releases/tag/v7.1.1), LGPL-2.1: core files only, loaded directly by contact-handler.php.
