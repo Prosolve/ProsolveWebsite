@@ -97,8 +97,8 @@ and the reason is written to the PHP error log. The log never contains the passw
    * delete the Website Builder site for prosolve.co.uk, then **Add website → empty/custom website** for
      prosolve.co.uk. Expect the site to be offline for a few minutes in between.
 4. **Upload:** hPanel → File Manager → prosolve.co.uk's `public_html` → delete any leftover builder files →
-   upload `deploy.zip` (it does **not** extract on upload) → right-click it → **Extract** → enter `.` in the folder
-   box (meaning `public_html` itself) → tick **Overwrite** → Extract → delete `deploy.zip` from the server. Check that `.htaccess` is present
+   upload `deploy.zip` (it does **not** extract on upload) → right-click it → **Extract to** →
+   **Here, replacing existing files** (unpacks into `public_html` itself) → delete `deploy.zip` from the server. Check that `.htaccess` is present
    (enable "show hidden files"). FTP alternative: upload the *contents* of `deploy\` into `public_html`.
 5. **Domain records:** if hPanel shows a different IP address for the new site than the DNS currently uses,
    update only `@` (**A** record, plus AAAA if given) and `www` (**CNAME** to `prosolve.co.uk`) at Namesco.
