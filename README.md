@@ -52,6 +52,12 @@ enquiry form, which needs PHP on the web host; the contact page says so when pre
   knockout on the swoosh and disappears on dark colours. The footer shows the normal logo on a white tile.
 * **Font:** Manrope (SIL Open Font License), self-hosted in `site\assets\fonts\`. Nothing loads from Google.
 * **Phone number:** 01234 838965 on all pages (search for `441234838965` to change it).
+* **AI agents:** `site\llms.txt` is a Markdown summary of the company and its pages; update it when the
+  services or contact details change. The `.htaccess` `Link` header advertises it, and `.htaccess` serves it as
+  `text/markdown` in place of the home page when a request asks for Markdown (`Accept: text/markdown`). Check after
+  deploying with `curl -sI -H "Accept: text/markdown" https://www.prosolve.co.uk/` (expect `content-type: text/markdown`).
+  `site\robots.txt` has `Content-Signal: search=yes, ai-input=yes, ai-train=no`, so AI training is opted out of
+  (unlike revup.co.uk, which allows it).
 
 ## Enquiry form
 

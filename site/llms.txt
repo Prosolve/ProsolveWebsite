@@ -1,0 +1,31 @@
+# Prosolve Software
+
+> Prosolve Software Limited is an independent, family-run UK software company based in Bedford, England. Founded in 1984, it designs, writes and supports bespoke business software, specialises in OpenInsight and the Revelation family of multi-value databases, and develops RevUp Blaze, a membership and motorsport platform for clubs.
+
+Prosolve is a small, experienced team: clients deal directly with the developers who write their software, from the first conversation to long-term support.
+
+Key facts:
+
+- Bespoke software development: fully bespoke systems designed around a client's processes, and semi-bespoke solutions built on proven designs. Secure browser-based applications that work on computers, tablets and phones.
+- Requirements and consultancy: gathering requirements with the people who will use a system, working with technical and non-technical staff and with clients' IT teams and other suppliers.
+- Modernisation and integration: moving desktop systems to the browser, APIs, integration with accounting packages and email services, data migration from older systems, and new reporting, dashboards and exports.
+- OpenInsight and Revelation: maintenance, enhancement, troubleshooting and consultancy for OpenInsight and Advanced Revelation systems, Citrix and remote delivery of Revelation-based applications, integration with .NET and the web, and planning a route to a modern platform.
+- Support, training and hosting: support directly from the developers, training for users and administrators, and hosting in secure UK data centres in Birmingham and Maidenhead.
+- Technologies: Microsoft .NET, C#, ASP.NET Core, Blazor, SQL Server, Web APIs, OpenInsight, Advanced Revelation, Revelation, multi-value databases and Citrix.
+- Systems built include courier booking, taxi services, a fire and rescue database, healthcare monitoring, stock control, parts maintenance, payroll and personnel, and high-value insurance tracking.
+- RevUp Blaze: Prosolve wrote RevUp, a membership system for car and bike clubs, in 1989. Its successor RevUp Blaze is a browser-based membership and motorsport platform with its own website, https://www.revup.co.uk/, which handles its demonstrations and support.
+- Company: Prosolve Software Limited, company number 04777164, registered in England and Wales. VAT number GB 491 2300 71. Trading continuously since 1984.
+- Contact: 01234 838965; info@prosolve.co.uk for new projects and general enquiries, support@prosolve.co.uk for support for existing clients, accounts@prosolve.co.uk for invoices and payments.
+
+## Pages
+
+- [Home](https://www.prosolve.co.uk/): overview of Prosolve Software, its services and the systems it has built
+- [Services](https://www.prosolve.co.uk/services.html): bespoke development, requirements and consultancy, modernisation and integration, OpenInsight and Revelation, support, training and hosting
+- [Our work](https://www.prosolve.co.uk/work.html): examples of systems Prosolve has designed, written and supported, and the sectors it has worked in
+- [About us](https://www.prosolve.co.uk/about.html): the company's history since 1984, milestones and company details
+- [Contact](https://www.prosolve.co.uk/contact.html): enquiry form, phone number and email addresses
+
+## Optional
+
+- [Privacy notice](https://www.prosolve.co.uk/privacy.html): how this website uses enquiry information
+- [RevUp Blaze](https://www.revup.co.uk/): Prosolve's membership and motorsport platform for car, motorcycle and motorsport clubs

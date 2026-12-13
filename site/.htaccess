@@ -20,6 +20,12 @@ ErrorDocument 404 /404.html
     RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
     RewriteRule ^index\.html$ / [L,R=301]
 
+    # Agents that ask for Markdown (Accept: text/markdown) get llms.txt, the site summary in Markdown,
+    # in place of the home page. Browsers never send text/markdown, so visitors are unaffected.
+    # The MARKDOWN flag sets the Content-Type and Vary headers below.
+    RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+    RewriteRule ^$ /llms.txt [E=MARKDOWN:1,L]
+
     # ---- RevUp Blaze lives on its own site ----
     # A short address to quote: prosolve.co.uk/revup
     RewriteRule ^revup/?$ https://www.revup.co.uk/ [NC,L,R=301]
@@ -46,6 +52,19 @@ ErrorDocument 404 /404.html
     Header always set Referrer-Policy "strict-origin-when-cross-origin"
     Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
     Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
+    # Points AI agents and crawlers at the plain-text site summary (RFC 8288 Link header).
+    # Single-quoted because LiteSpeed sends \" literally instead of unescaping it.
+    Header set Link '</llms.txt>; rel="describedby"; type="text/markdown"'
+    # Markdown replies to agents (see the rewrite rule above). Apache renames the flag REDIRECT_MARKDOWN
+    # after the internal rewrite, while LiteSpeed may keep the original name, so both are checked.
+    Header set Content-Type "text/markdown; charset=utf-8" env=REDIRECT_MARKDOWN
+    Header set Content-Type "text/markdown; charset=utf-8" env=MARKDOWN
+    Header merge Vary "Accept" env=REDIRECT_MARKDOWN
+    Header merge Vary "Accept" env=MARKDOWN
+    # The home page HTML also varies by Accept, so a cache never hands Markdown to a browser or HTML to an agent.
+    <Files "index.html">
+        Header merge Vary "Accept"
+    </Files>
     # Enable once HTTPS is confirmed working on both prosolve.co.uk and www.prosolve.co.uk:
     # Header always set Strict-Transport-Security "max-age=31536000"
 </IfModule>
@@ -67,4 +86,5 @@ ErrorDocument 404 /404.html
 
 <IfModule mod_mime.c>
     AddType font/woff2 .woff2
+    AddCharset UTF-8 .txt
 </IfModule>

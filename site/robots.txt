@@ -1,4 +1,9 @@
+# Content signals (https://contentsignals.org): how content on this site may be used.
+# search: search indexes and results. ai-input: AI answers that use the content (RAG, grounding).
+# ai-train: training or fine-tuning AI models. Search and AI answers are allowed; AI training is not.
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
 Disallow: /contact-handler.php
 Disallow: /includes/
 
